@@ -1,0 +1,306 @@
+.casino-room {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 14%,
+    #19140e 0%,
+    #0a090b 46%,
+    #030304 100%
+  );
+  overflow: hidden;
+}
+
+.casino-room__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dark wood & gilded vertical salon paneling in deep shadow */
+.casino-room__architecture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 132px,
+      rgba(213, 174, 91, 0.07) 133px,
+      rgba(0, 0, 0, 0.7) 134px,
+      rgba(0, 0, 0, 0.7) 144px,
+      rgba(213, 174, 91, 0.04) 145px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 4, 5, 0.92) 0%,
+      rgba(18, 13, 9, 0.2) 38%,
+      rgba(3, 3, 4, 0.98) 100%
+    );
+}
+
+/* Heavy dark velvet drapery framing left & right edges */
+.casino-room__drapery {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(90px, 14vw, 240px);
+  opacity: 0.85;
+}
+
+.casino-room__drapery--left {
+  left: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(6, 5, 7, 0.96) 0px,
+      rgba(19, 13, 12, 0.72) 22px,
+      rgba(4, 4, 5, 0.95) 44px
+    ),
+    linear-gradient(90deg, #030304 0%, transparent 100%);
+  mask-image: linear-gradient(90deg, black 35%, transparent 100%);
+}
+
+.casino-room__drapery--right {
+  right: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(4, 4, 5, 0.95) 0px,
+      rgba(19, 13, 12, 0.72) 22px,
+      rgba(6, 5, 7, 0.96) 44px
+    ),
+    linear-gradient(270deg, #030304 0%, transparent 100%);
+  mask-image: linear-gradient(270deg, black 35%, transparent 100%);
+}
+
+/* Distant warm golden wall sconces */
+.casino-room__sconce {
+  position: absolute;
+  top: 19%;
+  width: clamp(130px, 14vw, 210px);
+  height: clamp(180px, 24vh, 270px);
+  background: radial-gradient(
+    ellipse 55% 65% at 50% 45%,
+    rgba(246, 198, 108, 0.17) 0%,
+    rgba(196, 138, 52, 0.06) 45%,
+    transparent 76%
+  );
+  filter: blur(18px);
+}
+
+.casino-room__sconce--left {
+  left: 11%;
+}
+
+.casino-room__sconce--right {
+  right: 11%;
+}
+
+/* Soft distant high-roller lounge bokeh lights */
+.casino-room__bokeh {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle 48px at 19% 28%, rgba(240, 192, 102, 0.09), transparent 70%),
+    radial-gradient(circle 34px at 25% 22%, rgba(255, 224, 152, 0.07), transparent 70%),
+    radial-gradient(circle 44px at 78% 25%, rgba(240, 192, 102, 0.09), transparent 70%),
+    radial-gradient(circle 30px at 84% 33%, rgba(255, 224, 152, 0.06), transparent 70%),
+    radial-gradient(circle 60px at 72% 16%, rgba(16, 102, 62, 0.07), transparent 75%);
+  filter: blur(8px);
+}
+
+/* Overhead brass casino pendant shade at top center */
+.overhead-lamp {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.overhead-lamp__rod {
+  width: 4px;
+  height: clamp(10px, 2vh, 22px);
+  background: linear-gradient(90deg, #5e4418, #e6c373, #5e4418);
+}
+
+.overhead-lamp__cap {
+  width: 28px;
+  height: 9px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #f3d794, #876322);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.overhead-lamp__shade {
+  width: clamp(190px, 20vw, 290px);
+  height: clamp(24px, 3vh, 34px);
+  border-radius: 50% 50% 10px 10px / 100% 100% 24% 24%;
+  background: linear-gradient(
+    180deg,
+    #1c1711 0%,
+    #3d2e17 52%,
+    #cfa553 92%,
+    #fae4a8 100%
+  );
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.85),
+    0 2px 12px rgba(250, 220, 146, 0.45);
+}
+
+.overhead-lamp__bulb-glow {
+  width: clamp(150px, 16vw, 230px);
+  height: 16px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 238, 190, 0.92) 0%,
+    rgba(245, 196, 102, 0.45) 55%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+/* Volumetric warm golden beam descending onto dealer & table */
+.casino-room__light-cone {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(980px, 92vw);
+  height: 78%;
+  clip-path: polygon(39% 0%, 61% 0%, 96% 100%, 4% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 226, 158, 0.16) 0%,
+    rgba(232, 184, 96, 0.08) 42%,
+    rgba(213, 174, 91, 0.03) 76%,
+    transparent 100%
+  );
+  filter: blur(22px);
+}
+
+/* Subtle emerald ambient bounce off the green baize */
+.casino-room__emerald-bounce {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, 96vw);
+  height: 48%;
+  background: radial-gradient(
+    ellipse 58% 54% at 50% 62%,
+    rgba(13, 102, 60, 0.19) 0%,
+    transparent 74%
+  );
+  filter: blur(34px);
+}
+
+/* Floating golden dust motes */
+.casino-room__motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 234, 178, 0.9), rgba(213, 174, 91, 0));
+  opacity: 0;
+  animation: floatMote 10s ease-in-out infinite;
+}
+
+@keyframes floatMote {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0px, 8px);
+  }
+  25% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.25;
+    transform: translate(10px, -16px);
+  }
+  75% {
+    opacity: 0.4;
+  }
+}
+
+/* Cinematic dark corner vignette */
+.casino-room__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 84% 78% at 50% 52%,
+    transparent 42%,
+    rgba(3, 3, 4, 0.68) 80%,
+    rgba(1, 1, 2, 0.96) 100%
+  );
+}
+
+/* Main stage holding dealer + large foreground poker table */
+.casino-room__stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  width: 100%;
+  max-width: 1580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(22px, 3.6vh, 48px) clamp(8px, 1.8vw, 28px) 0;
+}
+
+@media (max-width: 820px), (max-height: 580px) {
+  .casino-room {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .casino-room__stage {
+    justify-content: flex-start;
+    padding-top: clamp(32px, 5vh, 48px);
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .overhead-lamp__shade {
+    width: 150px;
+    height: 20px;
+  }
+
+  .overhead-lamp__bulb-glow {
+    width: 120px;
+  }
+
+  .casino-room__drapery {
+    width: 54px;
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust-mote {
+    animation: none;
+    opacity: 0.25;
+  }
+}

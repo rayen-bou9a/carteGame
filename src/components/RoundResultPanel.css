@@ -1,0 +1,181 @@
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(160px, 24vh, 225px) clamp(14px, 3vw, 28px) 24px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 8, 6, 0.45) 0%,
+    rgba(2, 2, 4, 0.72) 100%
+  );
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.result-card {
+  width: min(460px, 94vw);
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(213, 174, 91, 0.14) 0%,
+      transparent 70%
+    ),
+    linear-gradient(170deg, #151417 0%, #09090b 100%);
+  border: 1.5px solid rgba(226, 189, 108, 0.65);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(250, 230, 176, 0.28);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-card--win {
+  border-color: rgba(250, 224, 146, 0.92);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.92),
+    0 0 38px rgba(226, 189, 108, 0.28),
+    inset 0 1px 0 rgba(255, 244, 204, 0.35);
+}
+
+.result-card--loss {
+  border-color: rgba(214, 72, 84, 0.78);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.92),
+    0 0 32px rgba(178, 34, 48, 0.26),
+    inset 0 1px 0 rgba(255, 190, 195, 0.18);
+}
+
+.result-card__eyebrow {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(226, 189, 108, 0.78);
+}
+
+.result-card__headline {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #faf1d8;
+}
+
+.result-card__headline--gold {
+  color: #fce29c;
+  text-shadow: 0 0 18px rgba(245, 206, 114, 0.38);
+}
+
+.result-card__headline--red {
+  color: #f48c95;
+  text-shadow: 0 0 16px rgba(212, 56, 72, 0.34);
+}
+
+.result-card__explanation {
+  font-family: var(--font-serif);
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  line-height: 1.38;
+  color: rgba(246, 238, 218, 0.9);
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(5, 26, 16, 0.56);
+  border: 1px solid rgba(213, 174, 91, 0.26);
+}
+
+.result-card__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  color: rgba(235, 224, 198, 0.8);
+}
+
+.result-row strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #faf2dc;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row--highlight {
+  padding-top: 7px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(213, 174, 91, 0.28);
+  font-weight: 700;
+  color: #faf2dc;
+}
+
+.result-value--win {
+  color: #7ee3a8 !important;
+}
+
+.result-value--loss {
+  color: #ff8e96 !important;
+}
+
+.result-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.casino-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--ease-luxury),
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.casino-btn:hover {
+  transform: translateY(-2px);
+}
+
+.casino-btn--gold {
+  border: 1px solid #fff2cc;
+  background: linear-gradient(180deg, #fae6b0 0%, #c8973b 100%);
+  color: #161108;
+  box-shadow: 0 8px 20px rgba(213, 174, 91, 0.28);
+}
+
+.casino-btn--gold:hover {
+  box-shadow: 0 10px 26px rgba(250, 224, 146, 0.42);
+}
+
+.casino-btn--ghost {
+  border: 1px solid rgba(226, 189, 108, 0.55);
+  background: rgba(18, 17, 20, 0.9);
+  color: #f6e7c1;
+}
+
+.casino-btn--ghost:hover {
+  border-color: #fae6b0;
+  background: rgba(34, 30, 26, 0.95);
+}

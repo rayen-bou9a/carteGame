@@ -1,0 +1,53 @@
+:root {
+  /* Core Palette: Black, Dark Green, Warm Gold */
+  --bg-obsidian: #030304;
+  --bg-charcoal: #0b0b0e;
+  --bg-velvet-dark: #100b0a;
+  --lamp-gold-core: rgba(255, 224, 152, 0.34);
+  --lamp-gold-soft: rgba(218, 168, 76, 0.14);
+
+  /* Gold & Brass Accents */
+  --gold-bright: #fae6b0;
+  --gold-primary: #d5ae5b;
+  --gold-muted: #8f6d2c;
+  --gold-deep: #4c3712;
+  --gold-foil: rgba(226, 189, 108, 0.52);
+
+  /* Poker Table Felt & Obsidian Leather Rail */
+  --felt-spotlight: #136f45;
+  --felt-mid: #09472b;
+  --felt-deep: #042717;
+  --felt-shadow: #01130b;
+  --rail-black-light: #242327;
+  --rail-black-mid: #101013;
+  --rail-black-dark: #050507;
+
+  /* Playing Cards */
+  --card-ivory-top: #fbf7ee;
+  --card-ivory-bottom: #e8dec8;
+  --card-edge: #cfc3ab;
+  --card-ink: #141519;
+  --card-crimson: #8f1926;
+  --card-border-gold: rgba(178, 140, 66, 0.62);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shadows */
+  --shadow-table: 0 42px 110px rgba(0, 0, 0, 0.94), 0 16px 40px rgba(0, 0, 0, 0.78);
+  --shadow-card:
+    0 2px 0 var(--card-edge),
+    0 3px 0 #b5a88f,
+    0 16px 26px rgba(1, 14, 8, 0.68),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover:
+    0 2px 0 var(--card-edge),
+    0 3px 0 #b5a88f,
+    0 24px 40px rgba(1, 14, 8, 0.8),
+    0 8px 18px rgba(0, 0, 0, 0.65);
+}

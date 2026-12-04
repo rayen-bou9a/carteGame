@@ -1,0 +1,117 @@
+.countdown-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(16, 15, 18, 0.92), rgba(7, 7, 9, 0.95));
+  border: 1.2px solid rgba(226, 189, 108, 0.52);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(250, 230, 176, 0.22);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.countdown-timer--urgent {
+  border-color: rgba(236, 78, 78, 0.88);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.72),
+    0 0 20px rgba(220, 56, 56, 0.38),
+    inset 0 1px 0 rgba(255, 190, 190, 0.25);
+  animation: timerPulse 0.95s ease-in-out infinite;
+}
+
+.countdown-timer--paused {
+  opacity: 0.82;
+}
+
+.countdown-timer__ring-wrap {
+  position: relative;
+  width: clamp(38px, 3.4vw, 46px);
+  height: clamp(38px, 3.4vw, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-timer__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.countdown-timer__track {
+  fill: rgba(3, 18, 11, 0.75);
+  stroke: rgba(213, 174, 91, 0.2);
+  stroke-width: 3.4;
+}
+
+.countdown-timer__progress {
+  fill: none;
+  stroke: #efd083;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+}
+
+.countdown-timer--urgent .countdown-timer__progress {
+  stroke: #f05454;
+}
+
+.countdown-timer__value {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 700;
+  color: #fcf3d9;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-timer--urgent .countdown-timer__value {
+  color: #ff9c9c;
+}
+
+.countdown-timer__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.countdown-timer__round {
+  font-family: var(--font-display);
+  font-size: clamp(8.5px, 0.7vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(226, 189, 108, 0.78);
+}
+
+.countdown-timer__phase {
+  font-family: var(--font-sans);
+  font-size: clamp(9.5px, 0.78vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #faf0d4;
+}
+
+.countdown-timer--urgent .countdown-timer__phase {
+  color: #ff8c8c;
+}
+
+@keyframes timerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-timer--urgent {
+    animation: none;
+  }
+}

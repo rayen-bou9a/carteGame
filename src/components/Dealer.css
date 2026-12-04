@@ -1,0 +1,220 @@
+.dealer-zone {
+  position: relative;
+  z-index: 35;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: clamp(-36px, -4vh, -16px);
+  pointer-events: none;
+}
+
+.dealer-zone__aura {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(240px, 28vw, 420px);
+  height: clamp(160px, 22vh, 245px);
+  background: radial-gradient(
+    ellipse 58% 62% at 50% 42%,
+    rgba(250, 214, 134, 0.26) 0%,
+    rgba(213, 174, 91, 0.1) 48%,
+    transparent 76%
+  );
+  filter: blur(22px);
+}
+
+.dealer-figure {
+  position: relative;
+  width: clamp(150px, min(16.5vw, 24vh), 260px);
+  transform-origin: center bottom;
+}
+
+.dealer-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.85;
+  overflow: hidden;
+  /* Tight elliptical alpha feather melts studio backdrop seamlessly into the chandelier cone */
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%),
+    radial-gradient(ellipse 52% 72% at 50% 52%, black 44%, transparent 88%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, black 12%, black 88%, transparent 100%),
+    radial-gradient(ellipse 52% 72% at 50% 52%, black 44%, transparent 88%);
+  mask-composite: intersect;
+}
+
+.dealer-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  filter: contrast(1.04) saturate(0.96) brightness(0.98);
+}
+
+.dealer-portrait-rim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 18%,
+    rgba(255, 224, 152, 0.12) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* Miniature face-down cards held in dealer's hand during deal sequence */
+.dealer-hand-deck {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 46px;
+  z-index: 4;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
+}
+
+.dealer-hand-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1.3px solid #f2dfb1;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #14151a 0px,
+      #14151a 3px,
+      #7c1a27 3px,
+      #7c1a27 6px
+    );
+  transform:
+    translate(calc((var(--hand-idx, 0) - 1) * 4px), calc(var(--hand-idx, 0) * -2px))
+    rotate(calc((var(--hand-idx, 0) - 1) * 8deg));
+}
+
+/* Luxury dark-velvet & gold dealer speech bubble */
+.dealer-speech {
+  position: absolute;
+  left: calc(50% + clamp(84px, min(9.4vw, 13.5vh), 148px));
+  top: clamp(2px, 1.2vh, 18px);
+  width: clamp(210px, min(23vw, 35vh), 340px);
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.dealer-speech__frame {
+  position: relative;
+  padding: clamp(10px, 1.2vw, 15px) clamp(13px, 1.5vw, 18px);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      ellipse 90% 80% at 15% 15%,
+      rgba(213, 174, 91, 0.14) 0%,
+      transparent 65%
+    ),
+    linear-gradient(165deg, #161417 0%, #09090b 100%);
+  border: 1.2px solid rgba(226, 189, 108, 0.62);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.82),
+    0 0 24px rgba(213, 174, 91, 0.14),
+    inset 0 1px 0 rgba(250, 230, 176, 0.28);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dealer-speech:hover .dealer-speech__frame {
+  border-color: rgba(250, 230, 176, 0.82);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.86),
+    0 0 28px rgba(213, 174, 91, 0.2),
+    inset 0 1px 0 rgba(250, 230, 176, 0.36);
+}
+
+.dealer-speech__frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  border: 0.75px solid rgba(226, 189, 108, 0.22);
+  pointer-events: none;
+}
+
+.dealer-speech__tail {
+  position: absolute;
+  left: -9px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+  background: #141215;
+  border-left: 1.2px solid rgba(226, 189, 108, 0.62);
+  border-bottom: 1.2px solid rgba(226, 189, 108, 0.62);
+  transform: rotate(45deg);
+  box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.dealer-speech__header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.dealer-speech__ornament {
+  font-size: 8px;
+  color: var(--gold-primary);
+}
+
+.dealer-speech__role {
+  font-family: var(--font-display);
+  font-size: clamp(8.5px, 0.72vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-primary);
+}
+
+.dealer-speech__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(213, 174, 91, 0.48), transparent);
+}
+
+.dealer-speech__text {
+  font-family: var(--font-serif);
+  font-size: clamp(13px, 1.12vw, 16px);
+  font-weight: 500;
+  line-height: 1.38;
+  color: #faf2df;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 820px) {
+  .dealer-zone {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .dealer-speech {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(90vw, 380px);
+  }
+
+  .dealer-speech__tail {
+    left: 50%;
+    top: -9px;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dealer-speech__frame {
+    transition: none;
+  }
+}

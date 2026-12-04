@@ -1,0 +1,117 @@
+.chip-inventory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 22px);
+}
+
+.chip-denom-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px 4px;
+  border-radius: 12px;
+  border: 1.2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--gold-bright);
+  transition:
+    transform 0.24s var(--ease-luxury),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.chip-denom-btn:not(:disabled):hover {
+  transform: translateY(-3px);
+  background: rgba(213, 174, 91, 0.08);
+  border-color: rgba(226, 189, 108, 0.36);
+}
+
+.chip-denom-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.chip-denom-btn--selected {
+  transform: translateY(-6px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(250, 230, 176, 0.16) 0%,
+    rgba(213, 174, 91, 0.06) 100%
+  );
+  border-color: rgba(250, 230, 176, 0.88);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(250, 230, 176, 0.28);
+}
+
+.chip-denom-btn--selected:not(:disabled):hover {
+  transform: translateY(-7px);
+}
+
+.chip-denom-btn--empty {
+  opacity: 0.36;
+  filter: grayscale(0.75);
+  cursor: not-allowed;
+}
+
+.chip-denom-btn__stack {
+  position: relative;
+  display: block;
+  width: clamp(42px, min(4vw, 6.2vh), 54px);
+  height: clamp(44px, min(4.2vw, 6.4vh), 58px);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.78));
+}
+
+.chip-denom-btn__stack::before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -4px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72), transparent 72%);
+  pointer-events: none;
+}
+
+.chip-denom-btn__layer {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--chip-layer, 0) * 4.5px);
+  width: 100%;
+  transition: transform 0.24s var(--ease-luxury);
+}
+
+.chip-denom-btn--selected .chip-denom-btn__layer--top {
+  transform: translateY(-3px);
+}
+
+.chip-denom-btn__count {
+  font-family: var(--font-sans);
+  font-size: clamp(9.5px, 0.78vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(247, 231, 188, 0.86);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(5, 16, 11, 0.78);
+  border: 1px solid rgba(213, 174, 91, 0.28);
+  white-space: nowrap;
+}
+
+.chip-denom-btn--selected .chip-denom-btn__count {
+  color: #161209;
+  background: linear-gradient(180deg, #fae6b0, #cf9f44);
+  border-color: #fff2cc;
+}
+
+.chip-denom-btn--empty .chip-denom-btn__count {
+  color: rgba(220, 210, 195, 0.6);
+  border-color: rgba(255, 255, 255, 0.14);
+}
